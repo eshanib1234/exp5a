@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Currency Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #90bee6, #90d5d8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .converter-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            max-width: 320px;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #4facfe;
+            box-shadow: 0 0 5px #4facfe;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 12px;
+            background: #f0f8ff;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .swap-btn {
+            background: #4facfe;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 16px;
+            transition: transform 0.3s;
+        }
+
+        .swap-btn:hover {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="converter-card">
+        <h2>Currency Converter</h2>
+
+        <label>Amount:</label>
+        <input type="number" id="amount" placeholder="Enter amount" oninput="convertCurrency()">
+
+        <label>From:</label>
+        <select id="fromCurrency" onchange="convertCurrency()">
+            <option value="USD">US Dollar (USD)</option>
+            <option value="EUR">Euro (EUR)</option>
+            <option value="INR" selected>Indian Rupee (INR)</option>
+            <option value="GBP">British Pound (GBP)</option>
+        </select>
+
+        <button class="swap-btn" onclick="swapCurrencies()">🔄</button>
+
+        <label>To:</label>
+        <select id="toCurrency" onchange="convertCurrency()">
+            <option value="USD">US Dollar (USD)</option>
+            <option value="EUR">Euro (EUR)</option>
+            <option value="INR">Indian Rupee (INR)</option>
+            <option value="GBP">British Pound (GBP)</option>
+        </select>
+
+        <div id="result" class="result-box"> Converted Amount: --</div>
+    </div>
+
+    <script>
+        const rates = {
+            USD: 1,
+            EUR: 0.92,
+            INR: 84.5,
+            GBP: 0.78
+        };
+
+        function convertCurrency() {
+            let amount = parseFloat(document.getElementById("amount").value);
+            let from = document.getElementById("fromCurrency").value;
+            let to = document.getElementById("toCurrency").value;
+
+            if (isNaN(amount) || amount <= 0) {
+                document.getElementById("result").innerHTML = "⚠ Please enter a valid amount.";
+                return;
+            }
+
+            let inUSD = amount / rates[from];
+            let converted = inUSD * rates[to];
+
+            document.getElementById("result").innerHTML =
+                `Converted Amount: ${converted.toFixed(2)} ${to}`;
+        }
+
+        function swapCurrencies() {
+            let from = document.getElementById("fromCurrency");
+            let to = document.getElementById("toCurrency");
+            let temp = from.value;
+            from.value = to.value;
+            to.value = temp;
+            convertCurrency();
+        }
+    </script>
+
+</body>
+</html>
